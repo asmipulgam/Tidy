@@ -39,8 +39,8 @@ fn main() -> Result<()> {
     match Cli::parse().command {
         Command::Scan { folder } => tidy::scan::run(&folder),
         Command::Plan { .. } => bail!("`tidy plan` is not built yet"),
-        Command::Apply { .. } => bail!("`tidy apply` is not built yet"),
-        Command::Undo { .. } => bail!("`tidy undo` is not built yet"),
+        Command::Apply { folder, yes } => tidy::tools::apply_plan::run(&folder, yes),
+        Command::Undo { folder, run_id } => tidy::journal::undo::run(&folder, run_id.as_deref()),
         Command::Eval => bail!("`tidy eval` is not built yet"),
     }
 }
