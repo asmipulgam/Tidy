@@ -4,11 +4,12 @@ use std::thread::{self, JoinHandle};
 use std::time::Duration;
 
 use serde_json::{Value, json};
-use tidy::config::Config;
+use tidy::config::{ApiKey, Config, DEFAULT_MODEL, read_file};
 use tidy::llm::Model;
 use tidy::llm::client::AnthropicClient;
 use tidy::llm::mock::MockModel;
 use tidy::llm::types::{Reply, Request, Usage, tool_results, user_message};
+use tidy::setup::save;
 use tidy::tools::schemas::model_tools;
 
 const KEY: &str = "test-secret-key";
@@ -261,4 +262,52 @@ fn mock_model_gives_prepared_replies() {
     assert_eq!(model.call(&request()).unwrap().text, "done");
     assert!(model.call(&request()).is_err());
     assert_eq!(model.requests.len(), 3);
+}
+
+#[test]
+fn setup_checks_the_key_without_showing_it() {
+    let check = |status, body| {
+        let (url, server) = fake_api(vec![(status, body)]);
+        let result = AnthropicClient::with_url(config(), &url, Duration::from_millis(1)).check();
+        (result, server.join().unwrap().remove(0))
+    };
+    let (result, sent) = check(200, "{}".into());
+    assert!(result.is_ok());
+    assert!(sent.starts_with("GET /models/test-model "), "{sent}");
+
+    let message = format!("bad key {KEY}");
+    let (result, _) = check(401, error_reply("authentication_error", None, &message));
+    let error = format!("{:?}", result.unwrap_err());
+    assert!(
+        error.contains("rejected") && !error.contains(KEY),
+        "{error}"
+    );
+}
+
+#[test]
+fn saved_settings_can_be_read_back_and_are_private() {
+    let dir = tempfile::TempDir::new().unwrap();
+    let path = dir.path().join("new/folder/.env");
+    save(&config(), &path).unwrap();
+    save(&config(), &path).unwrap(); // Replacing also works.
+
+    let saved = read_file(&path).unwrap();
+    let loaded = Config::from_lookup(|name| saved.get(name).cloned()).unwrap();
+    assert_eq!(loaded.api_key.expose(), KEY);
+    assert_eq!(loaded.model, "test-model");
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        let mode = std::fs::metadata(&path).unwrap().permissions().mode();
+        assert_eq!(mode & 0o777, 0o600);
+    }
+}
+
+#[test]
+fn bad_keys_are_refused_and_the_model_is_optional() {
+    for bad in ["two words", "key\nLLM_MODEL=x", "k\u{e9}y", "a=b", ""] {
+        assert!(ApiKey::new(bad).is_err(), "accepted {bad:?}");
+    }
+    let only_key = Config::from_lookup(|name| (name == "LLM_API_KEY").then(|| KEY.into()));
+    assert_eq!(only_key.unwrap().model, DEFAULT_MODEL);
 }

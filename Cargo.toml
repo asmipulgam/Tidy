@@ -1,7 +1,9 @@
 [package]
 name = "tidy"
-version = "0.1.0"
+version = "1.0.0"
 edition = "2024"
+description = "Organize a messy folder safely: AI proposes, you approve, and every run can be undone"
+repository = "https://github.com/asmipulgam/Tidy"
 
 [dependencies]
 anyhow = "1.0.105"
@@ -11,6 +13,7 @@ clap = { version = "4.6.10", features = ["derive"] }
 dotenvy = "0.15.7"
 pdf-extract = "0.12.1"
 renamore = "0.3.2"
+rpassword = "8.0.0"
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
 tempfile = "3.27.0"
