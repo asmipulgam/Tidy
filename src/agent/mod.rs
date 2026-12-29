@@ -42,6 +42,10 @@ pub struct Outcome {
     pub tool_calls: usize,
     pub usage: Usage,
     pub cost: f64,
+    /// Files the model read a preview of.
+    pub previewed: HashSet<PathBuf>,
+    /// How many proposed moves were refused.
+    pub blocked: usize,
     /// Why the run ended early, if it did.
     pub stopped: Option<String>,
 }
@@ -196,6 +200,7 @@ pub fn make_plan(model: &mut dyn Model, sandbox: &Sandbox, limits: Limits) -> Re
     }
 
     let undecided: Vec<PathBuf> = work.undecided().iter().map(|p| p.to_path_buf()).collect();
+    let (previewed, blocked) = (std::mem::take(&mut work.previewed), work.blocked);
     // Check everything again, now that the plan is complete.
     let plan = validate(work.plan, sandbox)?;
     // A file in a subfolder was already put somewhere, so it isn't urgent.
@@ -204,6 +209,8 @@ pub fn make_plan(model: &mut dyn Model, sandbox: &Sandbox, limits: Limits) -> Re
         .filter(|path| path.components().count() == 1)
         .collect();
     Ok(Outcome {
+        blocked: blocked + plan.rejected.len(),
+        previewed,
         plan,
         needs_review,
         tool_calls,
@@ -215,7 +222,7 @@ pub fn make_plan(model: &mut dyn Model, sandbox: &Sandbox, limits: Limits) -> Re
 
 /// Plans to move all but one file of each group to `_duplicates/`. This needs
 /// no AI, because the files are exactly the same.
-fn set_duplicates_aside(
+pub fn set_duplicates_aside(
     plan: &mut Plan,
     files: &mut Vec<FileInfo>,
     groups: &[DuplicateGroup],

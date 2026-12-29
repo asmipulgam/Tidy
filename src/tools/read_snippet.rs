@@ -29,7 +29,7 @@ pub struct SnippetArgs {
 
 impl Workspace<'_> {
     pub(super) fn read_snippet(&mut self, args: SnippetArgs) -> Result<String> {
-        let file = self.find(&args.path)?;
+        let file = self.find(&args.path)?.clone();
         let limit = args.max_chars.unwrap_or(MAX_CHARS).clamp(1, MAX_CHARS);
         if self.preview_left < limit {
             bail!("the preview limit for this run is used up. Classify by name instead");
@@ -54,6 +54,7 @@ impl Workspace<'_> {
             bail!("the file has no readable text, so classify by name");
         }
         self.preview_left -= snippet.chars().count();
+        self.previewed.insert(file.path);
         Ok(wrap_untrusted("file content", &snippet))
     }
 }
