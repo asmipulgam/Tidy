@@ -8,4 +8,5 @@ pub mod memory;
 pub mod plan;
 pub mod safety;
 pub mod scan;
+pub mod setup;
 pub mod tools;

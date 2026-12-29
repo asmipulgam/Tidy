@@ -1,0 +1,71 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: ubuntu-latest
+            name: tidy-linux-x64
+          - os: macos-latest
+            name: tidy-macos-apple-silicon
+          - os: windows-latest
+            name: tidy-windows-x64
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      NAME: ${{ matrix.name }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Rust
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+      - run: cargo test --locked
+      - run: cargo build --locked --release
+      - name: Pack
+        run: |
+          mkdir "$NAME"
+          cp README.md "$NAME/"
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            cp target/release/tidy.exe "$NAME/"
+            7z a "$NAME.zip" "$NAME"
+          else
+            cp target/release/tidy "$NAME/"
+            tar -czf "$NAME.tar.gz" "$NAME"
+          fi
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.name }}
+          path: |
+            *.zip
+            *.tar.gz
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: files
+          merge-multiple: true
+      - name: Create the release
+        run: |
+          cd files
+          sha256sum * > checksums.txt
+          gh release create "$GITHUB_REF_NAME" * --verify-tag --generate-notes

@@ -10,7 +10,7 @@ use super::Model;
 use super::types::{Reply, Request};
 use crate::config::Config;
 
-const API_URL: &str = "https://api.anthropic.com/v1/messages";
+const API_URL: &str = "https://api.anthropic.com/v1";
 const API_VERSION: &str = "2026-10-21";
 const MAX_RETRIES: u32 = 3;
 const MAX_WAIT: Duration = Duration::from_secs(60);
@@ -61,7 +61,7 @@ impl AnthropicClient {
     fn send(&self, body: &Value) -> Result<Reply, Failure> {
         let response = self
             .agent
-            .post(&self.url)
+            .post(format!("{}/messages", self.url))
             .header("x-api-key", self.config.api_key.expose())
             .header("anthropic-version", API_VERSION)
             .header("Content-Type", "application/json")
@@ -82,6 +82,25 @@ impl AnthropicClient {
         Err(self.explain(status, &text, response.headers()))
     }
 
+    /// Checks that the key works and may use the model. Costs nothing.
+    pub fn check(&self) -> Result<()> {
+        let mut response = self
+            .agent
+            .get(format!("{}/models/{}", self.url, self.config.model))
+            .header("x-api-key", self.config.api_key.expose())
+            .header("anthropic-version", API_VERSION)
+            .call()
+            .map_err(|err| anyhow!("could not reach the API: {err}"))?;
+        let status = response.status().as_u16();
+        if status == 200 {
+            return Ok(());
+        }
+        let text = response.body_mut().read_to_string().unwrap_or_default();
+        match self.explain(status, &text, response.headers()) {
+            Failure::Stop(error) | Failure::Retry { error, .. } => Err(error),
+        }
+    }
+
     /// Turns an error response into a clear message.
     fn explain(&self, status: u16, text: &str, headers: &HeaderMap) -> Failure {
         let body: Value = serde_json::from_str(text).unwrap_or_default();
@@ -91,7 +110,7 @@ impl AnthropicClient {
         if status == 401 {
             // Don't show the API's own message, in case it repeats the key.
             return Failure::Stop(anyhow!(
-                "the API key was rejected. Check LLM_API_KEY in your .env file"
+                "the API key was rejected. Run `tidy setup`, or check LLM_API_KEY"
             ));
         }
         if status == 402 || code == "enforced_spend_limit_reached" {
@@ -102,7 +121,7 @@ impl AnthropicClient {
         }
         if status == 404 {
             return Failure::Stop(anyhow!(
-                "the model {:?} was not found. Check LLM_MODEL in your .env file",
+                "the model {:?} was not found. Check LLM_MODEL",
                 self.config.model
             ));
         }

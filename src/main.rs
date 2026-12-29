@@ -13,6 +13,11 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
+    /// Save your own Claude API key (do this once)
+    Setup {
+        #[arg(long, default_value = tidy::config::DEFAULT_MODEL)]
+        model: String,
+    },
     /// List files and exact duplicates (no AI, no changes)
     Scan { folder: PathBuf },
     /// Propose a cleanup plan
@@ -52,6 +57,7 @@ enum Command {
 
 fn main() -> Result<()> {
     match Cli::parse().command {
+        Command::Setup { model } => tidy::setup::run(&model),
         Command::Scan { folder } => tidy::scan::run(&folder),
         Command::Plan { folder, max_cost } => tidy::agent::run(&folder, max_cost),
         Command::Apply { folder, yes } => tidy::tools::apply_plan::run(&folder, yes),
