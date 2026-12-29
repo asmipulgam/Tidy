@@ -12,6 +12,7 @@ use serde::Deserialize;
 use unicode_normalization::UnicodeNormalization;
 
 use crate::llm::types::ToolCall;
+use crate::memory::Rules;
 use crate::plan::Plan;
 use crate::safety::sandbox::Sandbox;
 use crate::scan::{FileInfo, hash_file};
@@ -26,6 +27,7 @@ pub struct Workspace<'a> {
     /// The files the model may see. Copies of other files are left out.
     pub files: Vec<FileInfo>,
     pub plan: Plan,
+    pub rules: Rules,
     /// Files the model decided to leave where they are.
     pub kept: HashSet<PathBuf>,
     /// How often a move was rejected, for each file.
@@ -40,11 +42,12 @@ struct HashArgs {
 }
 
 impl<'a> Workspace<'a> {
-    pub fn new(sandbox: &'a Sandbox, files: Vec<FileInfo>, plan: Plan) -> Self {
+    pub fn new(sandbox: &'a Sandbox, files: Vec<FileInfo>, plan: Plan, rules: Rules) -> Self {
         Self {
             sandbox,
             files,
             plan,
+            rules,
             kept: HashSet::new(),
             rejections: HashMap::new(),
             preview_left: PREVIEW_BUDGET,

@@ -3,6 +3,7 @@ pub mod approval;
 pub mod config;
 pub mod journal;
 pub mod llm;
+pub mod memory;
 pub mod plan;
 pub mod safety;
 pub mod scan;

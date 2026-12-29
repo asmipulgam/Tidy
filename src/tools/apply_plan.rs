@@ -5,6 +5,7 @@ use anyhow::{Context, Result, bail};
 
 use crate::approval::{self, ApprovedPlan};
 use crate::journal::{Entry, Journal, Status, read_latest};
+use crate::memory::Rules;
 use crate::plan::validate::{check_item, validate};
 use crate::plan::{Plan, print_items, safe_path};
 use crate::safety::guards;
@@ -62,6 +63,8 @@ pub fn apply(plan: &ApprovedPlan, sandbox: &Sandbox) -> Result<ApplyReport> {
         bail!("run {run_id} was already applied. Make a new plan first");
     }
 
+    // Load the rules again, in case they changed since the plan was made.
+    let rules = Rules::load(sandbox)?;
     let mut journal = Journal::open(sandbox)?;
     let mut report = ApplyReport {
         moved: 0,
@@ -70,7 +73,7 @@ pub fn apply(plan: &ApprovedPlan, sandbox: &Sandbox) -> Result<ApplyReport> {
 
     for (i, item) in plan.items().iter().enumerate() {
         // Check again, because files may have changed while the user was deciding.
-        let (from, to) = match check_item(item, sandbox) {
+        let (from, to) = match check_item(item, sandbox, &rules) {
             Ok(paths) => paths,
             Err(err) => {
                 report.skipped.push((item.from.clone(), format!("{err:#}")));
