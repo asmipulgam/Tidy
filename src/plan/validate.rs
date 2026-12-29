@@ -65,6 +65,7 @@ pub fn check_item(item: &PlanItem, sandbox: &Sandbox) -> Result<(PathBuf, PathBu
     guards::check_name(&item.from)?;
     guards::check_name(&item.to)?;
     guards::check_source(&from, &item.hash)?;
+    guards::check_parents(sandbox.root(), &item.to)?;
     guards::check_target_free(&to)?;
     Ok((from, to))
 }
@@ -90,6 +91,6 @@ fn check_duplicate(item: &PlanItem, set_aside: &HashSet<PathBuf>, sandbox: &Sand
 }
 
 /// macOS and Windows treat `A.txt` and `a.txt` as the same file.
-fn key(path: &Path) -> String {
+pub fn key(path: &Path) -> String {
     path.to_string_lossy().to_lowercase()
 }

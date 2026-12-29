@@ -54,6 +54,17 @@ pub fn check_target_free(full: &Path) -> Result<()> {
     }
 }
 
+/// Checks that every parent of the target is a folder, or doesn't exist yet.
+pub fn check_parents(root: &Path, to: &Path) -> Result<()> {
+    for parent in to.ancestors().skip(1) {
+        let full = root.join(parent);
+        if full.exists() && !full.is_dir() {
+            bail!("{} is a file, not a folder", parent.display());
+        }
+    }
+    Ok(())
+}
+
 /// Moves a file, and fails instead of overwriting.
 ///
 /// `std::fs::rename` can silently replace an existing file, so never use it here.

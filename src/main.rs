@@ -16,7 +16,12 @@ enum Command {
     /// List files and exact duplicates (no AI, no changes)
     Scan { folder: PathBuf },
     /// Propose a cleanup plan
-    Plan { folder: PathBuf },
+    Plan {
+        folder: PathBuf,
+        /// Stop when the run costs about this much, in dollars
+        #[arg(long, default_value_t = 0.10)]
+        max_cost: f64,
+    },
     /// Apply the plan after you approve it
     Apply {
         folder: PathBuf,
@@ -38,7 +43,7 @@ enum Command {
 fn main() -> Result<()> {
     match Cli::parse().command {
         Command::Scan { folder } => tidy::scan::run(&folder),
-        Command::Plan { .. } => bail!("`tidy plan` is not built yet"),
+        Command::Plan { folder, max_cost } => tidy::agent::run(&folder, max_cost),
         Command::Apply { folder, yes } => tidy::tools::apply_plan::run(&folder, yes),
         Command::Undo { folder, run_id } => tidy::journal::undo::run(&folder, run_id.as_deref()),
         Command::Eval => bail!("`tidy eval` is not built yet"),

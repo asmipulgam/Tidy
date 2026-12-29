@@ -8,6 +8,7 @@ use chrono::Local;
 use serde::{Deserialize, Serialize};
 
 use crate::safety::sandbox::Sandbox;
+use crate::safety::sanitize::is_invisible;
 use crate::scan::hash_file;
 
 pub const DUPLICATES_FOLDER: &str = "_duplicates";
@@ -102,13 +103,11 @@ impl Plan {
     }
 }
 
-/// Prints each move as old path → new path.
+/// Prints each move as a number, old path → new path, and the reason.
 pub fn print_items(items: &[PlanItem]) {
-    for item in items {
-        println!("  {} → {}", safe_path(&item.from), safe_path(&item.to));
-        if !item.reason.is_empty() {
-            println!("      {}", safe_text(&item.reason));
-        }
+    for (i, item) in items.iter().enumerate() {
+        let (from, to) = (safe_path(&item.from), safe_path(&item.to));
+        println!("{:>4}. {from} → {to}  ({})", i + 1, safe_text(&item.reason));
     }
 }
 
@@ -116,9 +115,15 @@ pub fn safe_path(path: &Path) -> String {
     safe_text(&path.to_string_lossy())
 }
 
-/// Replaces control characters, so a file name can't fake terminal output.
+/// Replaces control and invisible characters, so a file name can't fake terminal output.
 pub fn safe_text(text: &str) -> String {
     text.chars()
-        .map(|c| if c.is_control() { '?' } else { c })
+        .map(|c| {
+            if c.is_control() || is_invisible(c) {
+                '?'
+            } else {
+                c
+            }
+        })
         .collect()
 }
