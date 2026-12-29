@@ -90,7 +90,11 @@ impl Workspace<'_> {
             &proposal.reason,
         )?;
         // Take it out again if it breaks a safety rule.
-        if let Err(err) = check_item(&self.plan.items[self.plan.items.len() - 1], self.sandbox) {
+        if let Err(err) = check_item(
+            &self.plan.items[self.plan.items.len() - 1],
+            self.sandbox,
+            &self.rules,
+        ) {
             self.plan.items.pop();
             return Err(err);
         }

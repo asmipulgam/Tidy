@@ -11,6 +11,7 @@ use crate::llm::Model;
 use crate::llm::client::AnthropicClient;
 use crate::llm::pricing::Price;
 use crate::llm::types::{Request, ToolCall, Usage, tool_results, user_message};
+use crate::memory::Rules;
 use crate::plan::validate::{CheckedPlan, validate};
 use crate::plan::{Plan, print_items, safe_path, safe_text};
 use crate::safety::guards::{self, MAX_MOVES};
@@ -56,6 +57,7 @@ pub fn run(folder: &Path, max_cost: f64) -> Result<()> {
         price: Price::of(&config.model)?,
         max_cost,
     };
+    Rules::load(&sandbox)?.print(&sandbox);
     println!(
         "File names, sizes, dates and short previews are sent to {}.",
         config.model
@@ -103,7 +105,9 @@ pub fn run(folder: &Path, max_cost: f64) -> Result<()> {
 /// The agent loop: ask the model, run its tools, send the results, repeat.
 pub fn make_plan(model: &mut dyn Model, sandbox: &Sandbox, limits: Limits) -> Result<Outcome> {
     let mut files = list_files(sandbox.root())?;
-    files.retain(|file| guards::check_name(&file.path).is_ok());
+    let rules = Rules::load(sandbox)?;
+    // The model never sees protected folders, not even the names in them.
+    files.retain(|file| guards::check_name(&file.path).is_ok() && !rules.protects(&file.path));
     let groups = find_duplicates(sandbox.root(), &files);
     println!(
         "Scanned {} files, found {} duplicate groups",
@@ -114,11 +118,12 @@ pub fn make_plan(model: &mut dyn Model, sandbox: &Sandbox, limits: Limits) -> Re
     let mut plan = Plan::new(sandbox);
     set_duplicates_aside(&mut plan, &mut files, &groups, sandbox);
 
+    let instructions = context::instructions(&rules);
     let mut history = vec![user_message(&context::folder_summary(
         &files,
         plan.items.len(),
     ))];
-    let mut work = Workspace::new(sandbox, files, plan);
+    let mut work = Workspace::new(sandbox, files, plan, rules);
     let mut usage = Usage::default();
     let (mut cost, mut last_cost) = (0.0, 0.0);
     let (mut tool_calls, mut bad_replies) = (0, 0);
@@ -135,7 +140,7 @@ pub fn make_plan(model: &mut dyn Model, sandbox: &Sandbox, limits: Limits) -> Re
         }
 
         let request = Request {
-            instructions: context::INSTRUCTIONS.into(),
+            instructions: instructions.clone(),
             history: history.clone(),
             tools: model_tools(),
         };

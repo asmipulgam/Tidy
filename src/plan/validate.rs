@@ -4,6 +4,7 @@ use std::path::{Path, PathBuf};
 use anyhow::{Result, bail};
 
 use super::{Action, DUPLICATES_FOLDER, Plan, PlanItem};
+use crate::memory::Rules;
 use crate::safety::guards;
 use crate::safety::sandbox::Sandbox;
 
@@ -18,6 +19,7 @@ pub struct CheckedPlan {
 /// Checks every item in the plan. Changes nothing on disk.
 pub fn validate(plan: Plan, sandbox: &Sandbox) -> Result<CheckedPlan> {
     guards::check_move_count(plan.items.len())?;
+    let rules = Rules::load(sandbox)?;
 
     let set_aside: HashSet<PathBuf> = plan
         .items
@@ -35,7 +37,7 @@ pub fn validate(plan: Plan, sandbox: &Sandbox) -> Result<CheckedPlan> {
     };
 
     for item in plan.items {
-        let result = check_item(&item, sandbox)
+        let result = check_item(&item, sandbox, &rules)
             .and_then(|_| check_duplicate(&item, &set_aside, sandbox))
             .and_then(|_| {
                 if sources.contains(&key(&item.from)) {
@@ -59,9 +61,11 @@ pub fn validate(plan: Plan, sandbox: &Sandbox) -> Result<CheckedPlan> {
 }
 
 /// Safety checks for one item. Returns the full source and target paths.
-pub fn check_item(item: &PlanItem, sandbox: &Sandbox) -> Result<(PathBuf, PathBuf)> {
+pub fn check_item(item: &PlanItem, sandbox: &Sandbox, rules: &Rules) -> Result<(PathBuf, PathBuf)> {
     let from = sandbox.resolve(&item.from)?;
     let to = sandbox.resolve(&item.to)?;
+    rules.check(&item.from)?;
+    rules.check(&item.to)?;
     guards::check_name(&item.from)?;
     guards::check_name(&item.to)?;
     guards::check_source(&from, &item.hash)?;

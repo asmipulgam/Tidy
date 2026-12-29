@@ -12,6 +12,7 @@ use tidy::journal::undo::undo;
 use tidy::llm::mock::MockModel;
 use tidy::llm::pricing::Price;
 use tidy::llm::types::{Reply, ToolCall, Usage};
+use tidy::memory::Rules;
 use tidy::plan::Plan;
 use tidy::plan::validate::{CheckedPlan, validate};
 use tidy::safety::sandbox::Sandbox;
@@ -76,7 +77,8 @@ fn run(work: &mut Workspace, name: &str, arguments: Value) -> Result<String, Str
 
 fn workspace(sandbox: &Sandbox) -> Workspace<'_> {
     let files = list_files(sandbox.root()).unwrap();
-    Workspace::new(sandbox, files, Plan::new(sandbox))
+    let rules = Rules::load(sandbox).unwrap();
+    Workspace::new(sandbox, files, Plan::new(sandbox), rules)
 }
 
 fn snapshot(root: &Path) -> BTreeMap<String, String> {
