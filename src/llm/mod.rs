@@ -1,5 +1,6 @@
 pub mod client;
 pub mod mock;
+pub mod pricing;
 pub mod types;
 
 use anyhow::Result;

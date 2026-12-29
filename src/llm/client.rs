@@ -14,7 +14,7 @@ const API_URL: &str = "https://api.anthropic.com/v1/messages";
 const API_VERSION: &str = "2026-10-21";
 const MAX_RETRIES: u32 = 3;
 const MAX_WAIT: Duration = Duration::from_secs(60);
-const TIMEOUT: Duration = Duration::from_secs(120);
+const TIMEOUT: Duration = Duration::from_secs(300);
 /// Limits the reply length, and so the cost. Includes the model's thinking.
 const MAX_OUTPUT_TOKENS: u32 = 32_000;
 /// How hard the model thinks: low, medium, high, xhigh or max.
