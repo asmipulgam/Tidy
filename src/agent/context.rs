@@ -34,7 +34,8 @@ Where files go:
 - Leave files that are already in a sensible folder. Never take apart a folder whose files \
 belong together, such as a software project.
 - Keep the file name when it is clear. When it says little, rename the file to \
-YYYY-MM_source_description, using only facts from its content. Always keep the extension.
+YYYY-MM_source_description, using only facts from its content. If the content shows no date, \
+leave the date out. Always keep the extension.
 - If you are not sure what a file is, don't propose a move. The user will look at it.
 
 Safety:

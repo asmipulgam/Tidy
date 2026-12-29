@@ -30,6 +30,10 @@ pub struct Workspace<'a> {
     pub rules: Rules,
     /// Files the model decided to leave where they are.
     pub kept: HashSet<PathBuf>,
+    /// Files the model has read a preview of.
+    pub previewed: HashSet<PathBuf>,
+    /// How many proposed moves were refused.
+    pub blocked: usize,
     /// How often a move was rejected, for each file.
     rejections: HashMap<PathBuf, u32>,
     preview_left: usize,
@@ -49,6 +53,8 @@ impl<'a> Workspace<'a> {
             plan,
             rules,
             kept: HashSet::new(),
+            previewed: HashSet::new(),
+            blocked: 0,
             rejections: HashMap::new(),
             preview_left: PREVIEW_BUDGET,
         }

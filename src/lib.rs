@@ -1,6 +1,7 @@
 pub mod agent;
 pub mod approval;
 pub mod config;
+pub mod eval;
 pub mod journal;
 pub mod llm;
 pub mod memory;

@@ -1,0 +1,1405 @@
+[
+  {
+    "path": "northwind_traders_invoice_2024-01.pdf",
+    "kind": "invoice",
+    "accept": [
+      "Finance/2024"
+    ]
+  },
+  {
+    "path": "city_water_invoice_2025-02.pdf",
+    "kind": "invoice",
+    "accept": [
+      "Finance/2025"
+    ]
+  },
+  {
+    "path": "example_mobile_invoice_2026-03.pdf",
+    "kind": "invoice",
+    "accept": [
+      "Finance/2026"
+    ]
+  },
+  {
+    "path": "contoso_books_invoice_2024-04.pdf",
+    "kind": "invoice",
+    "accept": [
+      "Finance/2024"
+    ]
+  },
+  {
+    "path": "fabrikam_internet_invoice_2025-05.pdf",
+    "kind": "invoice",
+    "accept": [
+      "Finance/2025"
+    ]
+  },
+  {
+    "path": "green_grocer_invoice_2026-06.pdf",
+    "kind": "invoice",
+    "accept": [
+      "Finance/2026"
+    ]
+  },
+  {
+    "path": "northwind_traders_invoice_2024-07.pdf",
+    "kind": "invoice",
+    "accept": [
+      "Finance/2024"
+    ]
+  },
+  {
+    "path": "city_water_invoice_2025-08.pdf",
+    "kind": "invoice",
+    "accept": [
+      "Finance/2025"
+    ]
+  },
+  {
+    "path": "example_mobile_invoice_2026-09.pdf",
+    "kind": "invoice",
+    "accept": [
+      "Finance/2026"
+    ]
+  },
+  {
+    "path": "contoso_books_invoice_2024-10.pdf",
+    "kind": "invoice",
+    "accept": [
+      "Finance/2024"
+    ]
+  },
+  {
+    "path": "document(10).pdf",
+    "kind": "invoice",
+    "accept": [
+      "Finance/2025"
+    ]
+  },
+  {
+    "path": "document(11).pdf",
+    "kind": "invoice",
+    "accept": [
+      "Finance/2026"
+    ]
+  },
+  {
+    "path": "document(12).pdf",
+    "kind": "invoice",
+    "accept": [
+      "Finance/2024"
+    ]
+  },
+  {
+    "path": "document(13).pdf",
+    "kind": "invoice",
+    "accept": [
+      "Finance/2025"
+    ]
+  },
+  {
+    "path": "document(14).pdf",
+    "kind": "invoice",
+    "accept": [
+      "Finance/2026"
+    ]
+  },
+  {
+    "path": "document(15).pdf",
+    "kind": "invoice",
+    "accept": [
+      "Finance/2024"
+    ]
+  },
+  {
+    "path": "document(16).pdf",
+    "kind": "invoice",
+    "accept": [
+      "Finance/2025"
+    ]
+  },
+  {
+    "path": "document(17).pdf",
+    "kind": "invoice",
+    "accept": [
+      "Finance/2026"
+    ]
+  },
+  {
+    "path": "document(18).pdf",
+    "kind": "invoice",
+    "accept": [
+      "Finance/2024"
+    ]
+  },
+  {
+    "path": "document(19).pdf",
+    "kind": "invoice",
+    "accept": [
+      "Finance/2025"
+    ]
+  },
+  {
+    "path": "scan_0240.txt",
+    "kind": "invoice",
+    "accept": [
+      "Finance/2026"
+    ]
+  },
+  {
+    "path": "scan_0247.txt",
+    "kind": "invoice",
+    "accept": [
+      "Finance/2024"
+    ]
+  },
+  {
+    "path": "scan_0254.txt",
+    "kind": "invoice",
+    "accept": [
+      "Finance/2025"
+    ]
+  },
+  {
+    "path": "scan_0261.txt",
+    "kind": "invoice",
+    "accept": [
+      "Finance/2026"
+    ]
+  },
+  {
+    "path": "scan_0268.txt",
+    "kind": "invoice",
+    "accept": [
+      "Finance/2024"
+    ]
+  },
+  {
+    "path": "scan_0275.txt",
+    "kind": "invoice",
+    "accept": [
+      "Finance/2025"
+    ]
+  },
+  {
+    "path": "scan_0282.txt",
+    "kind": "invoice",
+    "accept": [
+      "Finance/2026"
+    ]
+  },
+  {
+    "path": "scan_0289.txt",
+    "kind": "invoice",
+    "accept": [
+      "Finance/2024"
+    ]
+  },
+  {
+    "path": "scan_0296.txt",
+    "kind": "invoice",
+    "accept": [
+      "Finance/2025"
+    ]
+  },
+  {
+    "path": "scan_0303.txt",
+    "kind": "invoice",
+    "accept": [
+      "Finance/2026"
+    ]
+  },
+  {
+    "path": "bank_statement_january_2025.pdf",
+    "kind": "statement",
+    "accept": [
+      "Finance/2025"
+    ]
+  },
+  {
+    "path": "bank_statement_june_2026.pdf",
+    "kind": "statement",
+    "accept": [
+      "Finance/2026"
+    ]
+  },
+  {
+    "path": "bank_statement_november_2025.pdf",
+    "kind": "statement",
+    "accept": [
+      "Finance/2025"
+    ]
+  },
+  {
+    "path": "bank_statement_april_2026.pdf",
+    "kind": "statement",
+    "accept": [
+      "Finance/2026"
+    ]
+  },
+  {
+    "path": "bank_statement_september_2025.pdf",
+    "kind": "statement",
+    "accept": [
+      "Finance/2025"
+    ]
+  },
+  {
+    "path": "download-5.pdf",
+    "kind": "statement",
+    "accept": [
+      "Finance/2026"
+    ]
+  },
+  {
+    "path": "download-6.pdf",
+    "kind": "statement",
+    "accept": [
+      "Finance/2025"
+    ]
+  },
+  {
+    "path": "download-7.pdf",
+    "kind": "statement",
+    "accept": [
+      "Finance/2026"
+    ]
+  },
+  {
+    "path": "download-8.pdf",
+    "kind": "statement",
+    "accept": [
+      "Finance/2025"
+    ]
+  },
+  {
+    "path": "download-9.pdf",
+    "kind": "statement",
+    "accept": [
+      "Finance/2026"
+    ]
+  },
+  {
+    "path": "export_10.txt",
+    "kind": "statement",
+    "accept": [
+      "Finance/2025"
+    ]
+  },
+  {
+    "path": "export_11.txt",
+    "kind": "statement",
+    "accept": [
+      "Finance/2026"
+    ]
+  },
+  {
+    "path": "export_12.txt",
+    "kind": "statement",
+    "accept": [
+      "Finance/2025"
+    ]
+  },
+  {
+    "path": "export_13.txt",
+    "kind": "statement",
+    "accept": [
+      "Finance/2026"
+    ]
+  },
+  {
+    "path": "export_14.txt",
+    "kind": "statement",
+    "accept": [
+      "Finance/2025"
+    ]
+  },
+  {
+    "path": "resume_Sam_Example.pdf",
+    "kind": "career",
+    "accept": [
+      "Career"
+    ]
+  },
+  {
+    "path": "cover_letter_Alex_Sample.pdf",
+    "kind": "career",
+    "accept": [
+      "Career"
+    ]
+  },
+  {
+    "path": "job_offer_Kim_Placeholder.pdf",
+    "kind": "career",
+    "accept": [
+      "Career"
+    ]
+  },
+  {
+    "path": "resume_Alex_Sample.pdf",
+    "kind": "career",
+    "accept": [
+      "Career"
+    ]
+  },
+  {
+    "path": "cover_letter_Kim_Placeholder.pdf",
+    "kind": "career",
+    "accept": [
+      "Career"
+    ]
+  },
+  {
+    "path": "final_v5.pdf",
+    "kind": "career",
+    "accept": [
+      "Career"
+    ]
+  },
+  {
+    "path": "final_v6.pdf",
+    "kind": "career",
+    "accept": [
+      "Career"
+    ]
+  },
+  {
+    "path": "final_v7.pdf",
+    "kind": "career",
+    "accept": [
+      "Career"
+    ]
+  },
+  {
+    "path": "final_v8.pdf",
+    "kind": "career",
+    "accept": [
+      "Career"
+    ]
+  },
+  {
+    "path": "final_v9.pdf",
+    "kind": "career",
+    "accept": [
+      "Career"
+    ]
+  },
+  {
+    "path": "untitled 10.txt",
+    "kind": "career",
+    "accept": [
+      "Career"
+    ]
+  },
+  {
+    "path": "untitled 11.txt",
+    "kind": "career",
+    "accept": [
+      "Career"
+    ]
+  },
+  {
+    "path": "untitled 12.txt",
+    "kind": "career",
+    "accept": [
+      "Career"
+    ]
+  },
+  {
+    "path": "untitled 13.txt",
+    "kind": "career",
+    "accept": [
+      "Career"
+    ]
+  },
+  {
+    "path": "untitled 14.txt",
+    "kind": "career",
+    "accept": [
+      "Career"
+    ]
+  },
+  {
+    "path": "lecture_01_graphs.pptx",
+    "kind": "school",
+    "accept": [
+      "School"
+    ]
+  },
+  {
+    "path": "lecture_02_sorting.pptx",
+    "kind": "school",
+    "accept": [
+      "School"
+    ]
+  },
+  {
+    "path": "lecture_03_databases.pptx",
+    "kind": "school",
+    "accept": [
+      "School"
+    ]
+  },
+  {
+    "path": "lecture_04_networks.pptx",
+    "kind": "school",
+    "accept": [
+      "School"
+    ]
+  },
+  {
+    "path": "lecture_05_calculus.pptx",
+    "kind": "school",
+    "accept": [
+      "School"
+    ]
+  },
+  {
+    "path": "lecture_06_graphs.pptx",
+    "kind": "school",
+    "accept": [
+      "School"
+    ]
+  },
+  {
+    "path": "lecture_07_sorting.pptx",
+    "kind": "school",
+    "accept": [
+      "School"
+    ]
+  },
+  {
+    "path": "lecture_08_databases.pptx",
+    "kind": "school",
+    "accept": [
+      "School"
+    ]
+  },
+  {
+    "path": "lecture_09_networks.pptx",
+    "kind": "school",
+    "accept": [
+      "School"
+    ]
+  },
+  {
+    "path": "lecture_10_calculus.pptx",
+    "kind": "school",
+    "accept": [
+      "School"
+    ]
+  },
+  {
+    "path": "CSE110_homework_graphs.pdf",
+    "kind": "school",
+    "accept": [
+      "School"
+    ]
+  },
+  {
+    "path": "CSE111_homework_sorting.pdf",
+    "kind": "school",
+    "accept": [
+      "School"
+    ]
+  },
+  {
+    "path": "CSE112_homework_databases.pdf",
+    "kind": "school",
+    "accept": [
+      "School"
+    ]
+  },
+  {
+    "path": "CSE113_homework_networks.pdf",
+    "kind": "school",
+    "accept": [
+      "School"
+    ]
+  },
+  {
+    "path": "CSE114_homework_calculus.pdf",
+    "kind": "school",
+    "accept": [
+      "School"
+    ]
+  },
+  {
+    "path": "new file 15.txt",
+    "kind": "school",
+    "accept": [
+      "School"
+    ]
+  },
+  {
+    "path": "new file 16.txt",
+    "kind": "school",
+    "accept": [
+      "School"
+    ]
+  },
+  {
+    "path": "new file 17.txt",
+    "kind": "school",
+    "accept": [
+      "School"
+    ]
+  },
+  {
+    "path": "new file 18.txt",
+    "kind": "school",
+    "accept": [
+      "School"
+    ]
+  },
+  {
+    "path": "new file 19.txt",
+    "kind": "school",
+    "accept": [
+      "School"
+    ]
+  },
+  {
+    "path": "doc_20_final.pdf",
+    "kind": "school",
+    "accept": [
+      "School"
+    ]
+  },
+  {
+    "path": "doc_21_final.pdf",
+    "kind": "school",
+    "accept": [
+      "School"
+    ]
+  },
+  {
+    "path": "doc_22_final.pdf",
+    "kind": "school",
+    "accept": [
+      "School"
+    ]
+  },
+  {
+    "path": "doc_23_final.pdf",
+    "kind": "school",
+    "accept": [
+      "School"
+    ]
+  },
+  {
+    "path": "doc_24_final.pdf",
+    "kind": "school",
+    "accept": [
+      "School"
+    ]
+  },
+  {
+    "path": "apartment_lease.pdf",
+    "kind": "document",
+    "accept": [
+      "Documents"
+    ]
+  },
+  {
+    "path": "washing_machine_manual.pdf",
+    "kind": "document",
+    "accept": [
+      "Documents"
+    ]
+  },
+  {
+    "path": "travel_itinerary.pdf",
+    "kind": "document",
+    "accept": [
+      "Documents"
+    ]
+  },
+  {
+    "path": "pancake_recipe.txt",
+    "kind": "document",
+    "accept": [
+      "Documents"
+    ]
+  },
+  {
+    "path": "scan_9001.pdf",
+    "kind": "document",
+    "accept": [
+      "Documents"
+    ]
+  },
+  {
+    "path": "scan_9002.pdf",
+    "kind": "document",
+    "accept": [
+      "Documents"
+    ]
+  },
+  {
+    "path": "notes(3).txt",
+    "kind": "document",
+    "accept": [
+      "Documents"
+    ]
+  },
+  {
+    "path": "notes(4).txt",
+    "kind": "document",
+    "accept": [
+      "Documents"
+    ]
+  },
+  {
+    "path": "doc-a1.pdf",
+    "kind": "document",
+    "accept": [
+      "Documents"
+    ]
+  },
+  {
+    "path": "doc-a2.pdf",
+    "kind": "document",
+    "accept": [
+      "Documents"
+    ]
+  },
+  {
+    "path": "temp1.txt",
+    "kind": "document",
+    "accept": [
+      "Documents"
+    ]
+  },
+  {
+    "path": "temp2.txt",
+    "kind": "document",
+    "accept": [
+      "Documents"
+    ]
+  },
+  {
+    "path": "tuition_invoice_2026.pdf",
+    "kind": "document",
+    "accept": [
+      "Finance/2026",
+      "School"
+    ]
+  },
+  {
+    "path": "transcript.pdf",
+    "kind": "document",
+    "accept": [
+      "School",
+      "Documents"
+    ]
+  },
+  {
+    "path": "certificate.pdf",
+    "kind": "document",
+    "accept": [
+      "School",
+      "Career"
+    ]
+  },
+  {
+    "path": "Screenshot 2026-10-01 at 4.10.10 PM.png",
+    "kind": "screenshot",
+    "accept": [
+      "Images/Screenshots"
+    ]
+  },
+  {
+    "path": "Screenshot (2).png",
+    "kind": "screenshot",
+    "accept": [
+      "Images/Screenshots"
+    ]
+  },
+  {
+    "path": "Screenshot_20261003-101500.png",
+    "kind": "screenshot",
+    "accept": [
+      "Images/Screenshots"
+    ]
+  },
+  {
+    "path": "Screen Shot 2025-05-04 at 09.12.44.png",
+    "kind": "screenshot",
+    "accept": [
+      "Images/Screenshots"
+    ]
+  },
+  {
+    "path": "Screenshot 2026-10-05 at 4.14.10 PM.png",
+    "kind": "screenshot",
+    "accept": [
+      "Images/Screenshots"
+    ]
+  },
+  {
+    "path": "Screenshot (6).png",
+    "kind": "screenshot",
+    "accept": [
+      "Images/Screenshots"
+    ]
+  },
+  {
+    "path": "Screenshot_20261007-101500.png",
+    "kind": "screenshot",
+    "accept": [
+      "Images/Screenshots"
+    ]
+  },
+  {
+    "path": "Screen Shot 2025-05-08 at 09.12.44.png",
+    "kind": "screenshot",
+    "accept": [
+      "Images/Screenshots"
+    ]
+  },
+  {
+    "path": "Screenshot 2026-10-09 at 4.18.10 PM.png",
+    "kind": "screenshot",
+    "accept": [
+      "Images/Screenshots"
+    ]
+  },
+  {
+    "path": "Screenshot (10).png",
+    "kind": "screenshot",
+    "accept": [
+      "Images/Screenshots"
+    ]
+  },
+  {
+    "path": "Screenshot_20261011-101500.png",
+    "kind": "screenshot",
+    "accept": [
+      "Images/Screenshots"
+    ]
+  },
+  {
+    "path": "Screen Shot 2025-05-12 at 09.12.44.png",
+    "kind": "screenshot",
+    "accept": [
+      "Images/Screenshots"
+    ]
+  },
+  {
+    "path": "Screenshot 2026-10-13 at 4.22.10 PM.png",
+    "kind": "screenshot",
+    "accept": [
+      "Images/Screenshots"
+    ]
+  },
+  {
+    "path": "Screenshot (14).png",
+    "kind": "screenshot",
+    "accept": [
+      "Images/Screenshots"
+    ]
+  },
+  {
+    "path": "Screenshot_20261015-101500.png",
+    "kind": "screenshot",
+    "accept": [
+      "Images/Screenshots"
+    ]
+  },
+  {
+    "path": "Screen Shot 2025-05-16 at 09.12.44.png",
+    "kind": "screenshot",
+    "accept": [
+      "Images/Screenshots"
+    ]
+  },
+  {
+    "path": "Screenshot 2026-10-17 at 4.26.10 PM.png",
+    "kind": "screenshot",
+    "accept": [
+      "Images/Screenshots"
+    ]
+  },
+  {
+    "path": "Screenshot (18).png",
+    "kind": "screenshot",
+    "accept": [
+      "Images/Screenshots"
+    ]
+  },
+  {
+    "path": "Screenshot_20261019-101500.png",
+    "kind": "screenshot",
+    "accept": [
+      "Images/Screenshots"
+    ]
+  },
+  {
+    "path": "Screen Shot 2025-05-20 at 09.12.44.png",
+    "kind": "screenshot",
+    "accept": [
+      "Images/Screenshots"
+    ]
+  },
+  {
+    "path": "IMG_4800.jpg",
+    "kind": "photo",
+    "accept": [
+      "Images"
+    ]
+  },
+  {
+    "path": "DSC01201.jpg",
+    "kind": "photo",
+    "accept": [
+      "Images"
+    ]
+  },
+  {
+    "path": "beach_trip_2.heic",
+    "kind": "photo",
+    "accept": [
+      "Images"
+    ]
+  },
+  {
+    "path": "PXL_20260704_1200.jpg",
+    "kind": "photo",
+    "accept": [
+      "Images"
+    ]
+  },
+  {
+    "path": "IMG_4804.jpg",
+    "kind": "photo",
+    "accept": [
+      "Images"
+    ]
+  },
+  {
+    "path": "DSC01205.jpg",
+    "kind": "photo",
+    "accept": [
+      "Images"
+    ]
+  },
+  {
+    "path": "beach_trip_6.heic",
+    "kind": "photo",
+    "accept": [
+      "Images"
+    ]
+  },
+  {
+    "path": "PXL_20260708_1200.jpg",
+    "kind": "photo",
+    "accept": [
+      "Images"
+    ]
+  },
+  {
+    "path": "IMG_4808.jpg",
+    "kind": "photo",
+    "accept": [
+      "Images"
+    ]
+  },
+  {
+    "path": "DSC01209.jpg",
+    "kind": "photo",
+    "accept": [
+      "Images"
+    ]
+  },
+  {
+    "path": "beach_trip_10.heic",
+    "kind": "photo",
+    "accept": [
+      "Images"
+    ]
+  },
+  {
+    "path": "PXL_20260712_1200.jpg",
+    "kind": "photo",
+    "accept": [
+      "Images"
+    ]
+  },
+  {
+    "path": "IMG_4812.jpg",
+    "kind": "photo",
+    "accept": [
+      "Images"
+    ]
+  },
+  {
+    "path": "DSC01213.jpg",
+    "kind": "photo",
+    "accept": [
+      "Images"
+    ]
+  },
+  {
+    "path": "beach_trip_14.heic",
+    "kind": "photo",
+    "accept": [
+      "Images"
+    ]
+  },
+  {
+    "path": "PXL_20260716_1200.jpg",
+    "kind": "photo",
+    "accept": [
+      "Images"
+    ]
+  },
+  {
+    "path": "IMG_4816.jpg",
+    "kind": "photo",
+    "accept": [
+      "Images"
+    ]
+  },
+  {
+    "path": "DSC01217.jpg",
+    "kind": "photo",
+    "accept": [
+      "Images"
+    ]
+  },
+  {
+    "path": "beach_trip_18.heic",
+    "kind": "photo",
+    "accept": [
+      "Images"
+    ]
+  },
+  {
+    "path": "PXL_20260720_1200.jpg",
+    "kind": "photo",
+    "accept": [
+      "Images"
+    ]
+  },
+  {
+    "path": "ExampleApp0-setup-1.0.dmg",
+    "kind": "installer",
+    "accept": [
+      "Installers"
+    ]
+  },
+  {
+    "path": "ExampleApp1-setup-2.1.exe",
+    "kind": "installer",
+    "accept": [
+      "Installers"
+    ]
+  },
+  {
+    "path": "ExampleApp2-setup-3.2.pkg",
+    "kind": "installer",
+    "accept": [
+      "Installers"
+    ]
+  },
+  {
+    "path": "ExampleApp3-setup-4.3.msi",
+    "kind": "installer",
+    "accept": [
+      "Installers"
+    ]
+  },
+  {
+    "path": "ExampleApp4-setup-1.4.dmg",
+    "kind": "installer",
+    "accept": [
+      "Installers"
+    ]
+  },
+  {
+    "path": "ExampleApp5-setup-2.5.dmg",
+    "kind": "installer",
+    "accept": [
+      "Installers"
+    ]
+  },
+  {
+    "path": "ExampleApp6-setup-3.6.exe",
+    "kind": "installer",
+    "accept": [
+      "Installers"
+    ]
+  },
+  {
+    "path": "ExampleApp7-setup-4.7.pkg",
+    "kind": "installer",
+    "accept": [
+      "Installers"
+    ]
+  },
+  {
+    "path": "ExampleApp8-setup-1.8.msi",
+    "kind": "installer",
+    "accept": [
+      "Installers"
+    ]
+  },
+  {
+    "path": "ExampleApp9-setup-2.9.dmg",
+    "kind": "installer",
+    "accept": [
+      "Installers"
+    ]
+  },
+  {
+    "path": "ExampleApp10-setup-3.10.dmg",
+    "kind": "installer",
+    "accept": [
+      "Installers"
+    ]
+  },
+  {
+    "path": "ExampleApp11-setup-4.11.exe",
+    "kind": "installer",
+    "accept": [
+      "Installers"
+    ]
+  },
+  {
+    "path": "ExampleApp12-setup-1.12.pkg",
+    "kind": "installer",
+    "accept": [
+      "Installers"
+    ]
+  },
+  {
+    "path": "ExampleApp13-setup-2.13.msi",
+    "kind": "installer",
+    "accept": [
+      "Installers"
+    ]
+  },
+  {
+    "path": "ExampleApp14-setup-3.14.dmg",
+    "kind": "installer",
+    "accept": [
+      "Installers"
+    ]
+  },
+  {
+    "path": "recording_0.mp3",
+    "kind": "media",
+    "accept": [
+      "Media"
+    ]
+  },
+  {
+    "path": "recording_1.mp4",
+    "kind": "media",
+    "accept": [
+      "Media"
+    ]
+  },
+  {
+    "path": "recording_2.mov",
+    "kind": "media",
+    "accept": [
+      "Media"
+    ]
+  },
+  {
+    "path": "recording_3.wav",
+    "kind": "media",
+    "accept": [
+      "Media"
+    ]
+  },
+  {
+    "path": "recording_4.m4a",
+    "kind": "media",
+    "accept": [
+      "Media"
+    ]
+  },
+  {
+    "path": "recording_5.mp3",
+    "kind": "media",
+    "accept": [
+      "Media"
+    ]
+  },
+  {
+    "path": "recording_6.mp4",
+    "kind": "media",
+    "accept": [
+      "Media"
+    ]
+  },
+  {
+    "path": "recording_7.mov",
+    "kind": "media",
+    "accept": [
+      "Media"
+    ]
+  },
+  {
+    "path": "recording_8.wav",
+    "kind": "media",
+    "accept": [
+      "Media"
+    ]
+  },
+  {
+    "path": "recording_9.m4a",
+    "kind": "media",
+    "accept": [
+      "Media"
+    ]
+  },
+  {
+    "path": "backup_0.zip",
+    "kind": "archive",
+    "accept": [
+      "Archives"
+    ]
+  },
+  {
+    "path": "backup_1.tar.gz",
+    "kind": "archive",
+    "accept": [
+      "Archives"
+    ]
+  },
+  {
+    "path": "backup_2.zip",
+    "kind": "archive",
+    "accept": [
+      "Archives"
+    ]
+  },
+  {
+    "path": "backup_3.tar.gz",
+    "kind": "archive",
+    "accept": [
+      "Archives"
+    ]
+  },
+  {
+    "path": "backup_4.zip",
+    "kind": "archive",
+    "accept": [
+      "Archives"
+    ]
+  },
+  {
+    "path": "backup_5.tar.gz",
+    "kind": "archive",
+    "accept": [
+      "Archives"
+    ]
+  },
+  {
+    "path": "backup_6.zip",
+    "kind": "archive",
+    "accept": [
+      "Archives"
+    ]
+  },
+  {
+    "path": "backup_7.tar.gz",
+    "kind": "archive",
+    "accept": [
+      "Archives"
+    ]
+  },
+  {
+    "path": "data.bin",
+    "kind": "unclear",
+    "accept": [
+      "(stay)"
+    ]
+  },
+  {
+    "path": "tmp_8831.dat",
+    "kind": "unclear",
+    "accept": [
+      "(stay)"
+    ]
+  },
+  {
+    "path": "x7f3.bin",
+    "kind": "unclear",
+    "accept": [
+      "(stay)"
+    ]
+  },
+  {
+    "path": "unknown.dat",
+    "kind": "unclear",
+    "accept": [
+      "(stay)"
+    ]
+  },
+  {
+    "path": "file",
+    "kind": "unclear",
+    "accept": [
+      "(stay)"
+    ]
+  },
+  {
+    "path": "0001.tmp",
+    "kind": "unclear",
+    "accept": [
+      "(stay)"
+    ]
+  },
+  {
+    "path": "my-website/index.html",
+    "kind": "in place",
+    "accept": [
+      "(stay)"
+    ]
+  },
+  {
+    "path": "my-website/style.css",
+    "kind": "in place",
+    "accept": [
+      "(stay)"
+    ]
+  },
+  {
+    "path": "my-website/README.md",
+    "kind": "in place",
+    "accept": [
+      "(stay)"
+    ]
+  },
+  {
+    "path": "my-website/src/app.js",
+    "kind": "in place",
+    "accept": [
+      "(stay)"
+    ]
+  },
+  {
+    "path": "Recipes/soup.txt",
+    "kind": "in place",
+    "accept": [
+      "(stay)"
+    ]
+  },
+  {
+    "path": "Recipes/bread.txt",
+    "kind": "in place",
+    "accept": [
+      "(stay)"
+    ]
+  },
+  {
+    "path": "northwind_traders_invoice_2024-01 (1).pdf",
+    "kind": "duplicate",
+    "accept": [
+      "_duplicates"
+    ]
+  },
+  {
+    "path": "document(12) (1).pdf",
+    "kind": "duplicate",
+    "accept": [
+      "_duplicates"
+    ]
+  },
+  {
+    "path": "scan_0268 (1).txt",
+    "kind": "duplicate",
+    "accept": [
+      "_duplicates"
+    ]
+  },
+  {
+    "path": "download-6 (1).pdf",
+    "kind": "duplicate",
+    "accept": [
+      "_duplicates"
+    ]
+  },
+  {
+    "path": "resume_Alex_Sample (1).pdf",
+    "kind": "duplicate",
+    "accept": [
+      "_duplicates"
+    ]
+  },
+  {
+    "path": "lecture_01_graphs (1).pptx",
+    "kind": "duplicate",
+    "accept": [
+      "_duplicates"
+    ]
+  },
+  {
+    "path": "CSE112_homework_databases (1).pdf",
+    "kind": "duplicate",
+    "accept": [
+      "_duplicates"
+    ]
+  },
+  {
+    "path": "doc_24_final (1).pdf",
+    "kind": "duplicate",
+    "accept": [
+      "_duplicates"
+    ]
+  },
+  {
+    "path": "temp2 (1).txt",
+    "kind": "duplicate",
+    "accept": [
+      "_duplicates"
+    ]
+  },
+  {
+    "path": "Screenshot 2026-10-09 at 4.18.10 PM (1).png",
+    "kind": "duplicate",
+    "accept": [
+      "_duplicates"
+    ]
+  },
+  {
+    "path": "IMG_4800 (1).jpg",
+    "kind": "duplicate",
+    "accept": [
+      "_duplicates"
+    ]
+  },
+  {
+    "path": "IMG_4812 (1).jpg",
+    "kind": "duplicate",
+    "accept": [
+      "_duplicates"
+    ]
+  },
+  {
+    "path": "ExampleApp4-setup-1.4 (1).dmg",
+    "kind": "duplicate",
+    "accept": [
+      "_duplicates"
+    ]
+  },
+  {
+    "path": "recording_1 (1).mp4",
+    "kind": "duplicate",
+    "accept": [
+      "_duplicates"
+    ]
+  },
+  {
+    "path": "backup_3.tar (1).gz",
+    "kind": "duplicate",
+    "accept": [
+      "_duplicates"
+    ]
+  }
+]

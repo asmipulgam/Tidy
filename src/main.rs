@@ -1,6 +1,6 @@
 use std::path::PathBuf;
 
-use anyhow::{Result, bail};
+use anyhow::Result;
 use clap::{Parser, Subcommand};
 
 /// Tidy: organize a messy folder safely.
@@ -37,7 +37,17 @@ enum Command {
         run_id: Option<String>,
     },
     /// Measure how well Tidy organizes a test folder
-    Eval,
+    Eval {
+        /// How often to repeat the test
+        #[arg(long, default_value_t = 3)]
+        runs: usize,
+        /// Stop a run when it costs about this much, in dollars
+        #[arg(long, default_value_t = 0.10)]
+        max_cost: f64,
+        /// Only score the simple baseline (free, no AI)
+        #[arg(long)]
+        baseline_only: bool,
+    },
 }
 
 fn main() -> Result<()> {
@@ -46,6 +56,10 @@ fn main() -> Result<()> {
         Command::Plan { folder, max_cost } => tidy::agent::run(&folder, max_cost),
         Command::Apply { folder, yes } => tidy::tools::apply_plan::run(&folder, yes),
         Command::Undo { folder, run_id } => tidy::journal::undo::run(&folder, run_id.as_deref()),
-        Command::Eval => bail!("`tidy eval` is not built yet"),
+        Command::Eval {
+            runs,
+            max_cost,
+            baseline_only,
+        } => tidy::eval::run(runs, max_cost, baseline_only),
     }
 }

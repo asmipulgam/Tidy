@@ -39,6 +39,7 @@ impl Workspace<'_> {
             }
         }
 
+        self.blocked += rejected.len();
         let mut answer = format!("Accepted {} of {total}.", total - rejected.len());
         for line in rejected {
             answer.push('\n');
